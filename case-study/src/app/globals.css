@@ -1,0 +1,50 @@
+@import "tailwindcss";
+
+:root {
+  --background: #ffffff;
+  --foreground: #171717;
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --font-sans: var(--font-geist-sans);
+  --font-mono: var(--font-geist-mono);
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --background: #0a0a0a;
+    --foreground: #ededed;
+  }
+}
+
+body {
+  background: var(--background);
+  color: var(--foreground);
+  font-family: "Times New Roman", Times, serif;
+  line-height: 1.5;
+}
+
+.prose :where(p):not(:where(.not-prose, .not-prose *)) {
+  margin-bottom: 1rem;
+  font-size: 1rem;
+}
+
+.prose :where(h2, h3, h4):not(:where(.not-prose, .not-prose *)) {
+  font-family: "Times New Roman", Times, serif;
+  margin-top: 1.5rem;
+}
+
+.prose :where(table):not(:where(.not-prose, .not-prose *)) {
+  width: 100%;
+  font-size: 0.95rem;
+}
+
+.prose :where(li):not(:where(.not-prose, .not-prose *)) {
+  margin-bottom: 0.5rem;
+}
+
+.prose pre {
+  font-family: "Courier New", Courier, monospace;
+}
